@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TradieLite</title>
+    <base href="/tradielite-web/" />
+    <meta name="description" content="Quotes, invoices, expenses and a gear register for tradies. Works offline, your data stays on your device." />
+    <meta name="theme-color" content="#1f2d3a" />
+    <link href="_framework/dotnet.1inyj7pdvf.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-hxXJvCJHSWqeKwCCGobOOTdjnIghOv2tlFsC0tf1AN8=" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.958z1vx7fr.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.1inyj7pdvf.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.ikrs475e5v.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.a6jcqbs390.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.958z1vx7fr.js": "sha256-A59Tr9HqEhHMu8kU7kruLI9ayw5MRS6Lvc6z7jCbghk=",
+    "./_framework/blazor.webassembly.js": "sha256-A59Tr9HqEhHMu8kU7kruLI9ayw5MRS6Lvc6z7jCbghk=",
+    "./_framework/dotnet.1inyj7pdvf.js": "sha256-hxXJvCJHSWqeKwCCGobOOTdjnIghOv2tlFsC0tf1AN8=",
+    "./_framework/dotnet.js": "sha256-hxXJvCJHSWqeKwCCGobOOTdjnIghOv2tlFsC0tf1AN8=",
+    "./_framework/dotnet.native.ikrs475e5v.js": "sha256-kkp5wX0htwkBcZt5WmEiKmhBqjqdCJtGc+koldfyoDQ=",
+    "./_framework/dotnet.native.js": "sha256-kkp5wX0htwkBcZt5WmEiKmhBqjqdCJtGc+koldfyoDQ=",
+    "./_framework/dotnet.runtime.a6jcqbs390.js": "sha256-7i3usfTrnzC/9qWO4si5Bw4w7D9fUSnSBdhQ47blX2M=",
+    "./_framework/dotnet.runtime.js": "sha256-7i3usfTrnzC/9qWO4si5Bw4w7D9fUSnSBdhQ47blX2M="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="boot">
+            <div class="boot-mark">TRADIE<span>LITE</span></div>
+            <div class="boot-text">Loading...</div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Something went wrong. <a href="." class="reload">Reload</a>
+        <span class="dismiss">x</span>
+    </div>
+    <script src="_framework/blazor.webassembly.958z1vx7fr.js"></script>
+    <!-- The Windows app (WebView2) already has every file locally, so only the website installs the offline service worker. -->
+    <script>
+        if (!(window.chrome && window.chrome.webview)) {
+            // When a new version takes over an already open page, reload once so it runs the new app.
+            // Not on a first visit (no old worker), so a new visitor isn't reloaded.
+            if (navigator.serviceWorker.controller) {
+                let reloaded = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+            }
+            navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });
+        }
+    </script>
+</body>
+
+</html>

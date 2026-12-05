@@ -1,0 +1,20 @@
+{
+  "name": "TradieLite",
+  "short_name": "TradieLite",
+  "description": "Quotes, invoices, expenses and a gear register for tradies. Works offline; your data stays on your device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f2d3a",
+  "theme_color": "#1f2d3a",
+  "lang": "en-AU",
+  "categories": ["business", "productivity", "finance"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
